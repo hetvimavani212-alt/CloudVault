@@ -1,0 +1,16 @@
+{
+  "name": "cloudvault",
+  "version": "1.0.0",
+  "description": "CloudVault - Secure Cloud-Based File and Resource Management System (MCA Sem III project)",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=16"
+  },
+  "license": "MIT",
+  "dependencies": {
+    "better-sqlite3": "^11.10.0"
+  }
+}

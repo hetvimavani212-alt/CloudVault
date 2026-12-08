@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>CloudVault — Secure Cloud File Management</title>
+<link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+
+<div id="toast" class="toast hidden"></div>
+
+<!-- ===================== AUTH SCREEN ===================== -->
+<div id="authScreen" class="auth-wrap">
+  <div class="auth-card">
+    <div class="brand">
+      <div class="brand-mark">CV</div>
+      <div>
+        <h1>CloudVault</h1>
+        <p>Secure Cloud-Based File &amp; Resource Management</p>
+      </div>
+    </div>
+
+    <div class="tabs">
+      <button class="tab-btn active" data-tab="login">Log In</button>
+      <button class="tab-btn" data-tab="register">Register</button>
+    </div>
+
+    <form id="loginForm" class="tab-panel active">
+      <label>Email</label>
+      <input type="email" id="loginEmail" required placeholder="you@example.com" />
+      <label>Password</label>
+      <input type="password" id="loginPassword" required placeholder="••••••••" />
+      <a href="forgot-password.html">Forgot Password?</a>
+      <button type="submit" class="btn-primary">Log In</button>
+      <!--p class="hint">Demo admin: <code>admin@cloudvault.local</code> / <code>Admin@123</code></p-->
+    </form>
+
+    <form id="registerForm" class="tab-panel">
+      <label>Full Name</label>
+      <input type="text" id="regName" required placeholder="Jane Doe" />
+      <label>Email</label>
+      <input type="email" id="regEmail" required placeholder="you@example.com" />
+      <label>Password</label>
+      <input type="password" id="regPassword" required minlength="6" placeholder="At least 6 characters" />
+      <button type="submit" class="btn-primary">Create Account</button>
+    </form>
+  </div>
+</div>
+
+<!-- ===================== APP SCREEN ===================== -->
+<div id="appScreen" class="app-wrap hidden">
+  <header class="topbar">
+    <div class="brand small">
+      <div class="brand-mark">CV</div>
+      <span>CloudVault</span>
+    </div>
+    <nav class="topnav">
+      <button class="nav-btn active" data-view="files">My Files</button>
+      <button class="nav-btn" data-view="shared">Shared With Me</button>
+      <button class="nav-btn admin-only hidden" data-view="admin">Admin</button>
+    </nav>
+    <div class="user-chip">
+      <div class="quota-bar-wrap">
+        <div class="quota-bar"><div id="quotaFill" class="quota-fill"></div></div>
+        <span id="quotaText" class="quota-text">0 / 0 MB</span>
+      </div>
+      <span id="userEmail"></span>
+      <button id="logoutBtn" class="btn-ghost">Log Out</button>
+    </div>
+  </header>
+
+  <main class="content">
+
+    <section id="view-files" class="view active">
+      <div class="view-header">
+        <h2>My Files</h2>
+        <label class="btn-primary upload-btn">
+          Upload File
+          <input type="file" id="fileInput" hidden />
+        </label>
+      </div>
+      <div id="uploadProgress" class="upload-progress hidden">Uploading…</div>
+      <table class="file-table">
+        <thead><tr><th>Name</th><th>Size</th><th>Version</th><th>Uploaded</th><th>Shared With</th><th></th></tr></thead>
+        <tbody id="myFilesBody"></tbody>
+      </table>
+      <p id="myFilesEmpty" class="empty-state hidden">No files yet — upload your first file above.</p>
+    </section>
+
+    <section id="view-shared" class="view">
+      <div class="view-header"><h2>Shared With Me</h2></div>
+      <table class="file-table">
+        <thead><tr><th>Name</th><th>Owner</th><th>Size</th><th>Access</th><th>Expires</th><th></th></tr></thead>
+        <tbody id="sharedFilesBody"></tbody>
+      </table>
+      <p id="sharedFilesEmpty" class="empty-state hidden">Nothing has been shared with you yet.</p>
+    </section>
+
+    <section id="view-admin" class="view">
+      <div class="view-header"><h2>Admin Dashboard</h2></div>
+      <div class="stat-grid" id="statGrid"></div>
+
+      <h3 class="subheading">Users</h3>
+      <table class="file-table">
+        <thead><tr><th>Name</th><th>Email</th><th>Role</th><th>Storage Used</th><th></th></tr></thead>
+        <tbody id="usersBody"></tbody>
+      </table>
+
+      <h3 class="subheading">Activity Log</h3>
+      <table class="file-table small">
+        <thead><tr><th>Time</th><th>User</th><th>Action</th><th>Details</th></tr></thead>
+        <tbody id="logsBody"></tbody>
+      </table>
+    </section>
+
+  </main>
+</div>
+
+<!-- ===================== SHARE MODAL ===================== -->
+<div id="shareModal" class="modal-backdrop hidden">
+  <div class="modal">
+    <h3>Share "<span id="shareFileName"></span>"</h3>
+    <form id="shareForm">
+      <label>Recipient Email</label>
+      <input type="email" id="shareEmail" required placeholder="colleague@example.com" />
+      <label>Access Level</label>
+      <select id="shareAccessLevel">
+        <option value="view">View only</option>
+        <option value="edit">View &amp; Edit</option>
+      </select>
+      <label>Expires in (days)</label>
+      <input type="number" id="shareExpiry" value="7" min="1" max="365" />
+      <div class="modal-actions">
+        <button type="button" class="btn-ghost" id="shareCancel">Cancel</button>
+        <button type="submit" class="btn-primary">Share</button>
+      </div>
+    </form>
+    <div id="existingShares" class="existing-shares"></div>
+  </div>
+</div>
+
+<script src="/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,5 @@
+npm -v for node.js version
+npm start for run project
+
+admin id: admin@cloudvault.local 
+pass: Admin@123
